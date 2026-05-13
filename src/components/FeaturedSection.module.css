@@ -1,0 +1,105 @@
+/* ── Section shell ───────────────────────────────────────── */
+.section {
+  background: #fcfaf4;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Content column ──────────────────────────────────────── */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 0 24px;
+  max-width: 860px;
+  width: 100%;
+}
+
+/* ── Headline ────────────────────────────────────────────── */
+.headline {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4.2vw, 60px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #0d1117;
+  margin: 0;
+  /* Let browser wrap naturally at any width */
+  text-align: center;
+}
+
+/* display:inline-block keeps blur from bleeding across words */
+.word {
+  display: inline-block;
+}
+
+/* ── Subtext ─────────────────────────────────────────────── */
+.subtext {
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 400;
+  color: rgba(13, 17, 23, 0.52);
+  line-height: 1.65;
+  max-width: 500px;
+  margin: 4px 0 0;
+}
+
+/* ── Logos row ───────────────────────────────────────────── */
+.logosRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Individual logo sizes — matching visual weight in Figma */
+.logoFintech {
+  height: 60px;
+  width: auto;
+}
+
+.logoImdb {
+  height: 44px;
+  width: auto;
+}
+
+.logoCannes {
+  height: 68px;
+  width: auto;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .section {
+    height: auto;
+    padding: 80px 0;
+  }
+
+  .logosRow {
+    gap: 40px;
+  }
+
+  .logoFintech { height: 44px; }
+  .logoImdb    { height: 32px; }
+  .logoCannes  { height: 52px; }
+}
+
+@media (max-width: 480px) {
+  .logosRow {
+    gap: 32px;
+    flex-direction: column;
+    align-items: center;
+  }
+}

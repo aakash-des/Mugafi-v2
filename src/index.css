@@ -1,0 +1,40 @@
+:root {
+  --bg:           #090A0B;
+  --text:         #FFFFFF;
+  --text-muted:   rgba(255, 255, 255, 0.72);
+  --accent:       #F05867;
+  --accent-hover: #D03F4E;
+  --nav-height:   72px;
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif:   'Fraunces', Georgia, serif;
+  --font-sans:    'General Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ── Reduced motion ─────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,236 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  /* 10% opacity dark glass */
+  background: rgba(20, 22, 24, 0.10);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(20, 22, 24, 0.28);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.logoSvg {
+  width: 52px;
+  height: 38px;
+}
+
+/* Nav links — right-aligned group (matching Figma: links then button) */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.links a {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.links a:hover {
+  color: #fff;
+}
+
+/* Coral CTA pill */
+.cta {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 14px rgba(240, 88, 103, 0.35);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 20px rgba(240, 88, 103, 0.48);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── Hamburger button (mobile / tablet only) ─────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+  z-index: 101;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.hamburger:hover span {
+  background: #fff;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .navbar  { padding: 0 32px; }
+  .links   { gap: 28px; }
+  .right   { gap: 28px; }
+}
+
+@media (max-width: 768px) {
+  .navbar  { padding: 0 20px; }
+  /* Hide desktop nav group; show hamburger */
+  .right      { display: none; }
+  .hamburger  { display: flex; }
+}
+
+@media (max-width: 480px) {
+  .cta { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   Mobile full-screen overlay menu
+   ══════════════════════════════════════════════════════════ */
+.menuOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  overflow: hidden;
+  /* pointer-events managed by display: none / block */
+}
+
+/* ── Layer 1: lead curtain (slightly darker, starts ~80ms ahead) */
+.menuLayer1 {
+  position: absolute;
+  inset: 0;
+  background: #b8364a;
+  transform-origin: bottom center;
+  /* scaleY set to 0 by GSAP before open */
+}
+
+/* ── Layer 2: main curtain — all content lives here */
+.menuLayer2 {
+  position: absolute;
+  inset: 0;
+  background: #D03F4E;
+  transform-origin: bottom center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* scaleY set to 0 by GSAP before open */
+}
+
+/* ── Mugafi logomark watermark ─────────────────────────── */
+.menuWatermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.menuWatermarkSvg {
+  width: min(80vw, 520px);
+  height: auto;
+  opacity: 0.60;
+  mix-blend-mode: multiply;   /* closest CSS equiv. to Figma "Plus Darker" */
+}
+
+/* ── Close (×) button ──────────────────────────────────── */
+.menuCloseBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1;
+  /* opacity animated by GSAP */
+}
+
+.menuCloseBtn:hover {
+  opacity: 0.75;
+}
+
+/* ── Nav links ─────────────────────────────────────────── */
+.menuNav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.menuLink {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: opacity 0.2s ease;
+  /* opacity / y animated by GSAP */
+}
+
+.menuLink:hover {
+  opacity: 0.72;
+}

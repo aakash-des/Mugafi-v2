@@ -1,0 +1,207 @@
+/* ── Section shell ───────────────────────────────────────── */
+.section {
+  background: #fcfaf4;
+  overflow: hidden;
+}
+
+/* ── Inner canvas — mirrors Figma's 1440 px frame width ──── */
+.inner {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 920px;
+}
+
+/* ── Header column ───────────────────────────────────────── */
+.header {
+  position: absolute;
+  left: 14%;
+  top: 80px;
+  width: min(520px, 38%);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.6vw, 56px);
+  font-weight: 300;
+  line-height: 1.25;
+  color: #0a0e1b;
+  margin: 0;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+}
+
+.subtext {
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #4b5369;
+  margin: 0;
+}
+
+/* ── Cards strip — transparent layer, positions cards on desktop */
+.cardsStrip {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Card wrapper — owns absolute position + static rotation ─ */
+.cardWrapper {
+  position: absolute;
+  width: 250px;
+  height: 300px;
+}
+
+/* ── 3D flip scene ───────────────────────────────────────── */
+.cardScene {
+  width: 250px;
+  height: 300px;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flipped {
+  transform: rotateY(180deg);
+}
+
+/* ── Front & back — shared card chrome ───────────────────── */
+.cardFront,
+.cardBack {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid white;
+  background:
+    linear-gradient(180deg, rgba(240, 88, 103, 0.2) 0%, rgba(102, 102, 102, 0) 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.8) 100%);
+  box-shadow: 4px 4px 32px 0px rgba(221, 213, 191, 0.6);
+  padding: 24px 16px;
+  overflow: hidden;
+  /* critical — hides the opposite face during flip */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardFront {
+  justify-content: space-between;
+}
+
+.cardBack {
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+/* ── Card typography ─────────────────────────────────────── */
+.cardNum {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.33;
+  letter-spacing: -3px;
+  color: #000;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  flex-shrink: 0;
+}
+
+.cardQuestion {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.25;
+  color: #000;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+}
+
+.cardAnswer {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #0a0e1b;
+  margin: 0;
+}
+
+/* ── Decorative watermark blob ───────────────────────────── */
+.cardWm {
+  position: absolute;
+  width: 198.5px;
+  height: 132px;
+  right: -11.5px;
+  top: -14px;
+  pointer-events: none;
+}
+
+.cardWmInner {
+  position: absolute;
+  top: -34.77%;
+  bottom: -34.77%;
+  left: -23.12%;
+  right: -23.12%;
+}
+
+.cardWmInner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+
+/* ── Mobile (≤ 768 px) ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .section {
+    padding: 72px 0 60px;
+  }
+
+  /* Stack header + cards vertically */
+  .inner {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .header {
+    position: static;
+    width: auto;
+    padding: 0 24px;
+  }
+
+  /* Horizontal scroll strip */
+  .cardsStrip {
+    position: static;
+    display: flex;
+    gap: 16px;
+    padding: 20px 24px 28px; /* top padding absorbs float-up movement */
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cardsStrip::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Override inline absolute position and rotation */
+  .cardWrapper {
+    position: static;
+    flex-shrink: 0;
+    transform: none !important; /* cancels the inline rotate() */
+  }
+}
